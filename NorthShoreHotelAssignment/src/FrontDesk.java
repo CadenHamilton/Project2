@@ -24,5 +24,13 @@ public class FrontDesk {
         public static void bookRoom(int roomNumber) {
             rooms[roomNumber - 1].setBooked(true);
         }
+
+        public static void printRooms() {
+            int num = 1;
+            for(Room r : rooms) {
+                System.out.println("Room #" + num + ": " + r.calculateRoomPrice(2) + " " + r.isBooked());
+                num += 1;
+            }
+        }
     }
 }
