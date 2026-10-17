@@ -1,17 +1,28 @@
 public class FrontDesk {
-    private Room[] rooms;
+    public static class NSHFrontDesk {
+        static Room r1 = new Room(2, false);
+        static Room r2 = new Room(2, false);
+        static Room r3 = new Room(2, true);
+        static Room r4 = new Room(4, false);
+        static Room r5 = new Room(4, false);
+        static Room r6 = new Room(4, true);
+        static Room r7 = new Room(6, true);
+        static Room r8 = new Room(8, true);
+        private static Room[] rooms = new Room[]{r1, r2, r3, r4, r5, r6, r7, r8};
 
-    public FrontDesk() {
+        public static int findAvailableRoom(int groupSize, boolean fancy) {
+            int roomNumber = 1;
+            for (Room r : rooms) {
+                if (r.getCapacity() >= groupSize && r.isFancy() == fancy && !r.isBooked()) {
+                    return roomNumber;
+                }
+                roomNumber += 1;
+            }
+            return 0;
+        }
 
-        Room r1 = new Room(2, false);
-        Room r2 = new Room(2, false);
-        Room r3 = new Room(2, true);
-        Room r4 = new Room(4, false);
-        Room r5 = new Room(4, false);
-        Room r6 = new Room(4, true);
-        Room r7 = new Room(6, true);
-        Room r8 = new Room(8, true);
-        rooms = new Room[] {r1, r2, r3, r4, r5, r6, r7, r8};
-
+        public static void bookRoom(int roomNumber) {
+            rooms[roomNumber - 1].setBooked(true);
+        }
     }
 }
