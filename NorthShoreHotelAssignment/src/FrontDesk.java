@@ -8,7 +8,7 @@ public class FrontDesk {
         static Room r6 = new Room(4, true);
         static Room r7 = new Room(6, true);
         static Room r8 = new Room(8, true);
-        private static Room[] rooms = new Room[]{r1, r2, r3, r4, r5, r6, r7, r8};
+        static Room[] rooms = new Room[]{r1, r2, r3, r4, r5, r6, r7, r8};
 
         public static int findAvailableRoom(int groupSize, boolean fancy) {
             int roomNumber = 1;

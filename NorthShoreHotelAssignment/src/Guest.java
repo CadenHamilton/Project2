@@ -2,16 +2,15 @@
 public class Guest {
     public String guestName;
     protected int groupSize;
-    protected int lengthOfStay;
     protected boolean fancy;
     protected Bill guestBill;
     protected int roomNumber;
 
-    public Guest(String guestName, int groupSize, int lengthOfStay, boolean fancy) {
+    public Guest(String guestName, int groupSize, boolean fancy) {
         this.guestName = guestName;
         this.groupSize = groupSize;
-        this.lengthOfStay = lengthOfStay;
         this.fancy = fancy;
+        guestBill = new Bill();
     }
 
     public void bookRoom() {
@@ -22,5 +21,11 @@ public class Guest {
             FrontDesk.NSHFrontDesk.bookRoom(roomNum);
             roomNumber = roomNum;
         }
+    }
+
+    public void checkOut(int lengthOfStay) {
+        Room r = FrontDesk.NSHFrontDesk.rooms[roomNumber - 1];
+        guestBill.calculateFinalPrice(roomNumber, lengthOfStay);
+        r.setBooked(false);
     }
 }

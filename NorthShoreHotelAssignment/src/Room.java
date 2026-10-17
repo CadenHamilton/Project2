@@ -11,7 +11,7 @@ public class Room {
 
     public double calculateRoomPrice(int lengthOfStay) {
         if(fancy) {
-            return 150 + (30 * (capacity + 2) * lengthOfStay);
+            return (25 * (capacity + 2) * lengthOfStay);
         } else {
             return (15 * (capacity + 2) * lengthOfStay);
         }
