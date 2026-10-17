@@ -28,4 +28,8 @@ public class Guest {
         guestBill.calculateFinalPrice(roomNumber, lengthOfStay);
         r.setBooked(false);
     }
+
+    public void makePurchase(String name, double price) {
+        guestBill.addItem(name, price);
+    }
 }

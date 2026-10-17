@@ -31,6 +31,7 @@ public class FrontDesk {
                 System.out.println("Room #" + num + ": " + r.calculateRoomPrice(2) + " " + r.isBooked());
                 num += 1;
             }
+            System.out.println();
         }
     }
 }
