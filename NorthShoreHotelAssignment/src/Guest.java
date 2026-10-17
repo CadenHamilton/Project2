@@ -32,4 +32,8 @@ public class Guest {
     public void makePurchase(String name, double price) {
         guestBill.addItem(name, price);
     }
+
+    public String getName() {
+        return guestName;
+    }
 }

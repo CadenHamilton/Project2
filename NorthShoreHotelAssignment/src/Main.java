@@ -1,3 +1,5 @@
+import java.util.Random;
+
 public class Main {
     void main() {
         Guest guest1 = new Guest("Cheryl", 3, false);
@@ -12,7 +14,14 @@ public class Main {
 
         guest1.makePurchase("Breakfast", 10);
         guest1.makePurchase("Fishing Lessons", 50);
+
+        Auction auc = new Auction("Rare Bear", 50, 10);
+
+        auc.bid(guest3, 60);
+        auc.bid(guest1, 70);
+        auc.sell();
         guest1.checkOut(4);
+        guest3.checkOut(4);
         FrontDesk.NSHFrontDesk.printRooms();
     }
 }
