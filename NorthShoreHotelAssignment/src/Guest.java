@@ -3,10 +3,10 @@
  */
 public class Guest {
     public String guestName;
-    protected int groupSize;
-    protected boolean fancy;
-    protected Bill guestBill;
-    protected int roomNumber;
+    private int groupSize;
+    private boolean fancy;
+    private Bill guestBill;
+    private int roomNumber;
 
     /**
      * Constructor that creates a new Guest checking in.
