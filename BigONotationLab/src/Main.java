@@ -22,5 +22,19 @@ void main() {
     System.out.println(data.toString());
     System.out.println(sorted);
 
+    ArrayList<Float> source_data = new ArrayList<>();
+
+    Random prng = new Random();
+    double total = 0;
+
+    int N = 1000;
+    for(int i = 0; i < N; i++) {
+        source_data.add(prng.nextFloat(-1000.0F, 1000.0F));
+        total += source_data.getLast();
+    }
+
+    System.out.println(source_data.size() == N);
+    System.out.println(total / 1000.0);
+
     //ArrayList<Repair> repairs = new ArrayList<>();
 }
