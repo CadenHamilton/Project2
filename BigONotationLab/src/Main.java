@@ -2,9 +2,9 @@ import java.util.ArrayList;
 import java.util.Random;
 void main() {
 
-    ArrayList<Integer> integers = new ArrayList<>();
+    LinkedList<Integer> integers = new LinkedList<>();
     Random prng = new Random();
-    int num = 1000000000;
+    int num = 10000000;
     for(int i = 0; i < num; i++) {
         integers.add(prng.nextInt());
     }
