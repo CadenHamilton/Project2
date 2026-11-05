@@ -27,13 +27,13 @@ void main() {
     Random prng = new Random();
     double total = 0;
 
-    int N = 1000;
-    for(int i = 0; i < N; i++) {
+    int n = 1000;
+    for(int i = 0; i < n; i++) {
         source_data.add(prng.nextFloat(-1000.0F, 1000.0F));
         total += source_data.getLast();
     }
 
-    System.out.println(source_data.size() == N);
+    System.out.println(source_data.size() == n);
     System.out.println(total / 1000.0);
 
     ArrayList<Repair> repairs = new ArrayList<>();
@@ -47,4 +47,30 @@ void main() {
     repairs.add(repair3);
 
     Shop shop = new Shop(repairs);
+
+    double avgTime_ms = 0.0;
+
+    int N = 3;
+    for (int i=0; i<N; ++i) {
+
+        long startTime = System.nanoTime();
+
+        // how long does it take to sum up 0.1 a million times?
+        float sum = 0.0F;
+        for (int j=0; j<1000000; ++j) {
+            sum += 0.000001F;
+        }
+
+        long endTime = System.nanoTime();
+        long diffTime = endTime - startTime;
+
+        System.out.println( "\tsum = " + sum );
+
+        // get the difference in milliseconds
+        avgTime_ms += diffTime / 1000000.0;
+
+    }
+
+    avgTime_ms = avgTime_ms / (float)N;
+    System.out.println( "Average time: " + avgTime_ms + " ms" );
 }
