@@ -1,7 +1,7 @@
 import java.util.ArrayList;
 import java.util.Random;
 void main() {
-
+// comment
     LinkedList<Integer> integers = new LinkedList<>();
     Random prng = new Random();
     int num = 10000000;
