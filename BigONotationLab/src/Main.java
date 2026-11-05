@@ -36,5 +36,15 @@ void main() {
     System.out.println(source_data.size() == N);
     System.out.println(total / 1000.0);
 
-    //ArrayList<Repair> repairs = new ArrayList<>();
+    ArrayList<Repair> repairs = new ArrayList<>();
+
+    Repair repair1 = new Repair("0001", "Broken uhh steering wheel.", 100);
+    Repair repair2 = new Repair("0002", "Gas pedal sticks to floor.", 250);
+    Repair repair3 = new Repair("0003", "Minivan door won't close", 850);
+
+    repairs.add(repair1);
+    repairs.add(repair2);
+    repairs.add(repair3);
+
+    Shop shop = new Shop(repairs);
 }
