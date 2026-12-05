@@ -13,6 +13,23 @@ public class FrontDesk {
             } else {
                 Guest newGuest = new Guest(username, password, fullName);
                 users.put(username, newGuest);
+                System.out.println("New user registered.");
+            }
+        }
+    }
+
+    public static class RoomList {
+        private static HashMap<Integer, Room> rooms = new HashMap<>();
+        private static int[] floors = {0, 0, 0};
+
+        public static void addRoom(int floor, int capacity) {
+            if(1 <= floor && floor <= 3 && floors[floor - 1] < 100) {
+                int roomNumber = (floor * 100) + floors[floor - 1];
+                floors[floor - 1] += 1;
+                Room newRoom = new Room(roomNumber, capacity);
+                rooms.put(roomNumber, newRoom);
+            } else {
+                System.out.println("Invalid room location.");
             }
         }
     }
