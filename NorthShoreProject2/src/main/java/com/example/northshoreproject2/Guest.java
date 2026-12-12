@@ -11,4 +11,8 @@ public class Guest {
         password = p;
         fullName = f;
     }
+
+    public boolean login(String pass) {
+        return (pass.equals(password));
+    }
 }

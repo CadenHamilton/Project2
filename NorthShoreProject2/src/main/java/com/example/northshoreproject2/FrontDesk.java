@@ -5,6 +5,7 @@ import java.util.HashMap;
 
 public class FrontDesk {
     public static class UserList {
+        //username, guest
         private static HashMap<String, Guest> users = new HashMap<>();
 
         public static void registerGuest(String username, String password, String fullName) {
@@ -14,6 +15,16 @@ public class FrontDesk {
                 Guest newGuest = new Guest(username, password, fullName);
                 users.put(username, newGuest);
                 System.out.println("New user registered.");
+            }
+        }
+        public static void bookRoom(int roomNum, String username, String password) {
+            if(RoomList.rooms.containsKey(roomNum) && users.containsKey(username)) {
+                if(RoomList.rooms.get(roomNum).isBooked()) {
+                    System.out.println("Already booked.");
+                }
+                if(users.get(username).login(password)) {
+                    RoomList.rooms.get(roomNum).book(username);
+                }
             }
         }
     }

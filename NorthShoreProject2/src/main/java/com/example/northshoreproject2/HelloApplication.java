@@ -24,7 +24,7 @@ public class HelloApplication extends Application {
 
         stage.setScene(scene);
 
-        for(int i = 0; i < 100; i++) {
+        for(int i = 0; i < 101; i++) {
             FrontDesk.RoomList.addRoom(1, 2);
         }
 
