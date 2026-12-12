@@ -32,6 +32,15 @@ public class FrontDesk {
                 System.out.println("Invalid room location.");
             }
         }
+
+        public static String roomsToString() {
+            StringBuilder sb = new StringBuilder();
+            for(Integer i : rooms.keySet()) {
+                Room r = rooms.get(i);
+                sb.append(r.getRoomDetails());
+            }
+            return sb.toString();
+        }
     }
 
 
