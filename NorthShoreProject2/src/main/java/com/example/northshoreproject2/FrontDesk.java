@@ -24,6 +24,8 @@ public class FrontDesk {
                 }
                 if(users.get(username).login(password)) {
                     RoomList.rooms.get(roomNum).book(username);
+                } else {
+                    System.out.println("Incorrect username or password.");
                 }
             }
         }
